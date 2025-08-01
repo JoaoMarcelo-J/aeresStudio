@@ -79,13 +79,26 @@ export function Header() {
   useEffect(() => {
     if (isMenuOpen) {
       document.body.classList.add('menu-open');
+      // Previne scroll no mobile quando menu está aberto
+      document.body.style.position = 'fixed';
+      document.body.style.width = '100%';
+      document.body.style.top = `-${window.scrollY}px`;
     } else {
       document.body.classList.remove('menu-open');
+      // Restaura scroll quando menu fecha
+      const scrollY = document.body.style.top;
+      document.body.style.position = '';
+      document.body.style.width = '';
+      document.body.style.top = '';
+      window.scrollTo(0, parseInt(scrollY || '0') * -1);
     }
 
     // Cleanup on unmount
     return () => {
       document.body.classList.remove('menu-open');
+      document.body.style.position = '';
+      document.body.style.width = '';
+      document.body.style.top = '';
     };
   }, [isMenuOpen]);
 

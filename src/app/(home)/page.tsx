@@ -7,9 +7,9 @@ import Footer from "@/components/sections/footer";
 
 export default function Home() {
   return (
-    <div className="">
+    <div className="relative">
         <Header />
-        <main >
+        <main className="relative">
           <section id="home">
             <Hero />
           </section>

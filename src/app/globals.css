@@ -22,6 +22,9 @@
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  /* Previne scroll duplo no mobile */
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 body {
@@ -32,11 +35,105 @@ body {
   line-height: 1.6;
   margin: 0;
   padding: 0;
+  /* Melhora o scroll no mobile */
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+/* Previne scroll duplo no mobile */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+  
+  /* Remove overflow hidden de elementos que podem causar problemas */
+  .overflow-hidden {
+    overflow: visible !important;
+  }
+  
+  /* Ajusta elementos com position absolute para não interferir no scroll */
+  .absolute {
+    position: absolute;
+    pointer-events: none;
+  }
+  
+  .absolute * {
+    pointer-events: auto;
+  }
+  
+  /* Melhora o scroll em seções */
+  section {
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+  
+  /* Otimiza elementos com transform para mobile */
+  .transform {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+  
+  /* Remove animações complexas no mobile para melhor performance */
+  .animate-float,
+  .animate-pulse-glow {
+    animation: none !important;
+  }
+}
+
+/* Melhora o scroll em dispositivos touch */
+@media (hover: none) and (pointer: coarse) {
+  html, body {
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+  
+  /* Remove hover effects em dispositivos touch */
+  .hover\:scale-105:hover,
+  .hover\:translate-x-1:hover,
+  .hover\:shadow-xl:hover,
+  .hover\:bg-white\/10:hover {
+    transform: none !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+  }
+}
+
+/* Otimizações específicas para mobile */
+@media (max-width: 768px) {
+  /* Melhora performance de scroll */
+  * {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+  
+  /* Remove animações complexas que podem causar lag */
+  .animate-float,
+  .animate-pulse-glow,
+  .animate-shimmer {
+    animation: none !important;
+  }
+  
+  /* Otimiza elementos com backdrop-filter */
+  .backdrop-blur-md,
+  .backdrop-blur-sm {
+    backdrop-filter: none !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+  }
+  
+  /* Melhora scroll em elementos com position fixed */
+  .fixed {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
 }
 
 /* Prevent body scroll when mobile menu is open */
 body.menu-open {
   overflow: hidden;
+  position: fixed;
+  width: 100%;
 }
 
 /* Custom scrollbar - apenas azul claro */

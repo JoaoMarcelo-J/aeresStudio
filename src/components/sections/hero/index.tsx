@@ -107,10 +107,10 @@ export function Hero() {
   }, []);
 
   return (
-    <div ref={containerRef} className="relative min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 pt-20 md:pt-24 lg:pt-8 overflow-hidden">
+    <div ref={containerRef} className="relative min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 pt-20 md:pt-24 lg:pt-8">
       {/* Background com gradiente animado */}
       <motion.div
-        className="absolute inset-0"
+        className="absolute inset-0 pointer-events-none"
         animate={{
           background: [
             "radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%)",
@@ -122,17 +122,28 @@ export function Hero() {
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      {/* Partículas flutuantes */}
-      <FloatingParticles />
+      {/* Partículas flutuantes - desabilitadas no mobile para melhor performance */}
+      <div className="hidden md:block">
+        <FloatingParticles />
+      </div>
 
-      {/* Canvas 3D */}
-      <div className="absolute inset-0">
-        <Canvas camera={{ position: [0, 0, 8], fov: 75 }}>
+      {/* Canvas 3D - otimizado para mobile */}
+      <div className="absolute inset-0 pointer-events-none">
+        <Canvas 
+          camera={{ position: [0, 0, 8], fov: 75 }}
+          style={{ touchAction: 'none' }}
+        >
           <ambientLight intensity={0.5} />
           <pointLight position={[10, 10, 10]} intensity={1} />
           <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
           <Drone />
-          <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.5} />
+          <OrbitControls 
+            enableZoom={false} 
+            enablePan={false} 
+            autoRotate 
+            autoRotateSpeed={0.5}
+            enableDamping={false}
+          />
         </Canvas>
       </div>
 
@@ -244,9 +255,9 @@ export function Hero() {
         </div>
       </motion.div>
 
-      {/* Scroll indicator */}
+      {/* Scroll indicator - removido no mobile */}
       <motion.div
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 hidden md:block"
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
       >
